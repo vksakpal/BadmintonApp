@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BadmintonApp.API/BadmintonApp.API.csproj" />
+    <Project Path="src/BadmintonApp.Application/BadmintonApp.Application.csproj" />
+    <Project Path="src/BadmintonApp.Domain/BadmintonApp.Domain.csproj" />
+    <Project Path="src/BadmintonApp.Infrastructure/BadmintonApp.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BadmintonApp.Application.Tests/BadmintonApp.Application.Tests.csproj" />
+    <Project Path="tests/BadmintonApp.Domain.Tests/BadmintonApp.Domain.Tests.csproj" />
+    <Project Path="tests/BadmintonApp.Infrastructure.Tests/BadmintonApp.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>
