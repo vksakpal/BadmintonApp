@@ -27,4 +27,7 @@ public sealed class MatchRepository(AppDbContext context) : IMatchRepository
         context.Matches.Update(match);
         return Task.CompletedTask;
     }
+
+    public async Task RemoveFromAllMatchTeamsAsync(Guid userId, CancellationToken cancellationToken = default) =>
+        await context.MatchTeams.Where(t => t.UserId == userId).ExecuteDeleteAsync(cancellationToken);
 }

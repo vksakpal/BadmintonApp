@@ -19,4 +19,7 @@ public sealed class PlayerAwardRepository(AppDbContext context) : IPlayerAwardRe
 
     public async Task AddAsync(PlayerAward award, CancellationToken cancellationToken = default) =>
         await context.PlayerAwards.AddAsync(award, cancellationToken);
+
+    public async Task DeleteByUserIdAsync(Guid userId, CancellationToken cancellationToken = default) =>
+        await context.PlayerAwards.Where(a => a.UserId == userId).ExecuteDeleteAsync(cancellationToken);
 }

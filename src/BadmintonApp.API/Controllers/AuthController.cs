@@ -1,6 +1,8 @@
+using BadmintonApp.Application.Features.Auth.Commands.DeleteAccount;
 using BadmintonApp.Application.Features.Auth.Commands.Login;
 using BadmintonApp.Application.Features.Auth.Commands.Register;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BadmintonApp.API.Controllers;
@@ -21,5 +23,13 @@ public sealed class AuthController(IMediator mediator) : ControllerBase
     {
         var result = await mediator.Send(command, cancellationToken);
         return Ok(result);
+    }
+
+    [Authorize]
+    [HttpDelete("me")]
+    public async Task<IActionResult> DeleteAccount(CancellationToken cancellationToken)
+    {
+        await mediator.Send(new DeleteAccountCommand(), cancellationToken);
+        return NoContent();
     }
 }

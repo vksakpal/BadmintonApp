@@ -14,4 +14,10 @@ public sealed class UserRepository(AppDbContext context) : IUserRepository
 
     public async Task AddAsync(User user, CancellationToken cancellationToken = default) =>
         await context.BadmintonUsers.AddAsync(user, cancellationToken);
+
+    public Task DeleteAsync(User user, CancellationToken cancellationToken = default)
+    {
+        context.BadmintonUsers.Remove(user);
+        return Task.CompletedTask;
+    }
 }

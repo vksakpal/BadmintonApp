@@ -37,4 +37,18 @@ public sealed class IdentityService(UserManager<AppUser> userManager) : IIdentit
         var user = await userManager.FindByEmailAsync(email);
         return user?.Id;
     }
+
+    public async Task DeleteUserAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        var user = await userManager.FindByIdAsync(userId.ToString());
+        if (user is null)
+            return;
+
+        var result = await userManager.DeleteAsync(user);
+        if (!result.Succeeded)
+        {
+            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+            throw new InvalidOperationException($"Failed to delete user: {errors}");
+        }
+    }
 }

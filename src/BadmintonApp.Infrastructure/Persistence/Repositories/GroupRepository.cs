@@ -33,4 +33,7 @@ public sealed class GroupRepository(AppDbContext context) : IGroupRepository
         context.Groups.Update(group);
         return Task.CompletedTask;
     }
+
+    public async Task RemoveMemberFromAllGroupsAsync(Guid userId, CancellationToken cancellationToken = default) =>
+        await context.GroupMembers.Where(m => m.UserId == userId).ExecuteDeleteAsync(cancellationToken);
 }

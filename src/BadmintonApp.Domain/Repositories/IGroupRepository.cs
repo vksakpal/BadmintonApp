@@ -9,4 +9,5 @@ public interface IGroupRepository
     Task<IReadOnlyList<Guid>> GetAllGroupIdsAsync(CancellationToken cancellationToken = default);
     Task AddAsync(Group group, CancellationToken cancellationToken = default);
     Task UpdateAsync(Group group, CancellationToken cancellationToken = default);
+    Task RemoveMemberFromAllGroupsAsync(Guid userId, CancellationToken cancellationToken = default);
 }

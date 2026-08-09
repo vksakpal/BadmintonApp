@@ -39,4 +39,7 @@ public sealed class BadmintonEventRepository(AppDbContext context) : IBadmintonE
         context.BadmintonEvents.Update(badmintonEvent);
         return Task.CompletedTask;
     }
+
+    public async Task RemoveParticipantFromAllEventsAsync(Guid userId, CancellationToken cancellationToken = default) =>
+        await context.Participants.Where(p => p.UserId == userId).ExecuteDeleteAsync(cancellationToken);
 }
